@@ -2,11 +2,31 @@
 <style>body{margin:0;background:#f0f2f5;color:#050505;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:500px;margin:0 auto;padding:12px}.c{background:#fff;border-radius:8px;box-shadow:0 1px 2px #0003;margin-bottom:12px;padding:12px}.hd{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:50%;background:#10213f;color:#fff;display:grid;place-items:center;font-weight:700}small{color:#65676b}textarea,input{width:100%;box-sizing:border-box;font:inherit;border:1px solid #ccd0d5;border-radius:6px;padding:8px;background:#fff;color:#050505}#cap{border-color:transparent;resize:none;overflow:hidden;padding:8px 0}#cap:focus{border-color:#1877f2;padding:8px}#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px}#car img{width:100%;flex:0 0 100%;scroll-snap-align:start}.nav{display:flex;justify-content:space-between;align-items:center;padding-top:8px}button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:10px 16px;background:#e4e6eb;color:#050505;cursor:pointer}button.p{background:#1877f2;color:#fff;width:100%;margin-top:8px}button:disabled{opacity:.5}#st,#es{white-space:pre-wrap;margin-top:8px;font-weight:600}</style></head><body><main>
 <div class="c"><div class="hd"><div class="av">XIN</div><div><b>Xin Property 幸子地产</b><br><small>FB 预览 1:1 ・ 点文案可直接改</small></div></div><textarea id="cap" aria-label="文案"></textarea><div id="car"></div><div class="nav"><button id="pv">上一张</button><small id="n"></small><button id="nx">下一张</button></div></div>
 <div class="c"><b>Approve：一起排 FB（1:1）和 IG（4:5）</b><br><small>发布时间（马来西亚时间）</small><input type="datetime-local" id="due"><button class="p" id="ok">Approve 并排期</button><div id="st"></div></div>
+<div class="c"><b>Google Drive 存档</b><br><small>Approve 后自动存，没存完可按下面补存</small><button class="p" id="sv">存到 Drive</button><div id="ds" style="white-space:pre-wrap;margin-top:8px;font-weight:600"></div></div>
 <div class="c"><b>Edit：图片或标题要改什么？</b><textarea id="note" rows="4" placeholder="例如：封面标题改成…；第3张删掉"></textarea><button class="p" id="ed">保存修改要求</button><div id="es"></div></div>
 <div class="c"><b>IG 版 4:5</b><div id="ig" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-top:8px"></div></div>
 <div class="c"><b>小红书版 3:4</b><br><small>左右滑查看，要你自己上传</small><div id="tall" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-top:8px"></div></div>
 </main><script>
-const $=i=>document.getElementById(i);let D,i=0,armed=false,db=null;const done={fb:'',ig:''};
+const $=i=>document.getElementById(i);let D,i=0,armed=false,db=null;const done={fb:'',ig:''};let drive={ids:{},files:[]},saving=false;
+const ROOT='112v3ztma7NWeiN_SScN_JOh4urMT9WKC',FOLDER='application/vnd.google-apps.folder';
+const keep=()=>db?db.doc('posts/'+D.id).set({fb:done.fb,ig:done.ig,drive}):null;
+const b64=async f=>{const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw new Error('读不到 '+f);const b=await r.blob();return await new Promise((ok,no)=>{const x=new FileReader();x.onload=()=>ok(x.result.split(',')[1]);x.onerror=no;x.readAsDataURL(b)})};
+async function make(mcp,args){const r=await mcp.callTool('Google Drive','create_file',args);let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}const id=p&&(p.id||(p.file&&p.file.id));if(!id)throw new Error('Drive 没有回传 id');return id}
+async function folder(mcp,key,title,parent){if(!drive.ids[key]){drive.ids[key]=await make(mcp,{title,contentMimeType:FOLDER,parentId:parent});await keep()}return drive.ids[key]}
+async function save(){if(saving)return;saving=true;$('sv').disabled=true;
+try{const mcp=await claude.use('mcp');if(!mcp)throw new Error('这个画面用不到 Google Drive connector');
+const post=await folder(mcp,'post',(D.id+' '+D.alt).trim(),ROOT);
+const jobs=[];
+for(const [key,name,prefix] of [['fb','FB 1x1',''],['ig','IG 4x5','g'],['xhs','小红书 3x4','t']])D.urls.forEach((u,k)=>jobs.push({key,name,file:prefix+(k+1)+'.jpg',title:(k+1)+'.jpg'}));
+jobs.push({text:$('cap').value,title:'FB和IG文案.txt'});
+if(D.xhs)jobs.push({text:D.xhs.title+'\n\n'+D.xhs.text,title:'小红书文案.txt'});
+let n=0;for(const j of jobs){const tag=(j.name||'')+'/'+j.title;n++;if(drive.files.includes(tag))continue;$('ds').textContent='上传中 '+n+' / '+jobs.length;
+const a={title:j.title,disableConversionToGoogleType:true,parentId:j.name?await folder(mcp,j.key,j.name,post):post};
+if(j.file){a.base64Content=await b64(j.file);a.contentMimeType='image/jpeg'}else{a.textContent=j.text;a.contentMimeType='text/plain'}
+await make(mcp,a);drive.files.push(tag);await keep()}
+$('ds').textContent='已存到 Drive（'+jobs.length+' 个文件）'}
+catch(e){$('ds').textContent='还没存完：'+(e.message||e.code)+'\n按「存到 Drive」会从没传的继续。'}
+saving=false;$('sv').disabled=false}
 function show(){const t=[];if(done.fb)t.push('FB 已排期：'+done.fb);if(done.ig)t.push('IG 已排期：'+done.ig);$('st').textContent=t.join('\n');if(done.fb&&done.ig)$('ok').disabled=true}
 const grow=()=>{const c=$('cap');c.style.height='auto';c.style.height=c.scrollHeight+'px'};
 const kl=ms=>new Date(ms+288e5).toISOString().slice(0,16);
@@ -23,10 +43,11 @@ D.urls.forEach((u,k)=>{const m=new Image();m.src=(k+1)+'.jpg';m.alt=D.alt+' 第'
 D.urls.forEach((u,k)=>{const m=new Image();m.src='t'+(k+1)+'.jpg';m.alt=D.alt+' 3:4 第'+(k+1)+'张';m.style.cssText='width:80%;flex:0 0 80%;scroll-snap-align:start';m.onerror=()=>m.remove();$('tall').append(m)});
 let d=kl(Date.now()).slice(0,10)+'T20:00';if(d<=kl(Date.now()+6e5))d=kl(Date.now()+864e5).slice(0,10)+'T20:00';$('due').value=d;
 db=await(window.claude?claude.use('db'):null);
-if(db){const s=await db.doc('posts/'+D.id).get();const v=s&&(s.data?s.data():s);if(v&&v.note)$('note').value=v.note;if(v){done.fb=v.fb||v.scheduled||'';done.ig=v.ig||'';show()}}
+if(db){const s=await db.doc('posts/'+D.id).get();const v=s&&(s.data?s.data():s);if(v&&v.note)$('note').value=v.note;if(v){done.fb=v.fb||v.scheduled||'';done.ig=v.ig||'';if(v.drive){drive=JSON.parse(JSON.stringify(v.drive));$('ds').textContent='之前已存 '+drive.files.length+' 个文件'}show()}}
 })().catch(e=>$('st').textContent='载入出错：'+(e.message||e.code));
+$('sv').onclick=save;
 $('ed').onclick=async()=>{const note=$('note').value.trim();if(!note)return;
-try{if(!db)throw 0;await db.doc('posts/'+D.id).set({note,caption:$('cap').value,fb:done.fb,ig:done.ig});$('es').textContent='已保存。请回到 Claude 对话打一句「看修改」，我才会开始改。'}catch(e){$('es').textContent='保存不到。请复制上面的文字，贴到 Claude 对话。'}};
+try{if(!db)throw 0;await db.doc('posts/'+D.id).set({note,caption:$('cap').value,fb:done.fb,ig:done.ig,drive});$('es').textContent='已保存。请回到 Claude 对话打一句「看修改」，我才会开始改。'}catch(e){$('es').textContent='保存不到。请复制上面的文字，贴到 Claude 对话。'}};
 $('ok').onclick=async()=>{const due=$('due').value;
 if(!due||due<=kl(Date.now())){$('st').textContent='请选一个未来的时间';return}
 if($('note').value.trim()){$('st').textContent='修改栏还有内容。要照现在这样发，请先清空修改栏。';return}
@@ -41,7 +62,8 @@ const a={text:$('cap').value,schedulingType:'automatic',mode:'customScheduled',d
 let tool='create_post';if(pid){tool='edit_post';a.postId=pid}else a.channelId=ch;
 try{const r=await mcp.callTool('Buffer',tool,a);let p=r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
 const st=p&&(p.status||(p.post&&p.post.status));
-if(st==='scheduled'){done[key]=when;if(db)await db.doc('posts/'+D.id).set({fb:done.fb,ig:done.ig})}else errs.push(name+' 无法确认：'+JSON.stringify(p).slice(0,200))
+if(st==='scheduled'){done[key]=when;await keep()}else errs.push(name+' 无法确认：'+JSON.stringify(p).slice(0,200))
 }catch(e){errs.push(name+' 没成功：'+(e.message||e.code))}}
-show();if(errs.length){$('st').textContent+='\n'+errs.join('\n')+'\n请先到 Buffer 查看，再决定要不要重试。';$('ok').disabled=false;disarm()}};
+show();if(errs.length){$('st').textContent+='\n'+errs.join('\n')+'\n请先到 Buffer 查看，再决定要不要重试。';$('ok').disabled=false;disarm()}
+if(done.fb||done.ig)await save()};
 </script></body></html>
