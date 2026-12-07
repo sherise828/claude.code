@@ -9,7 +9,7 @@ css="""<meta charset=utf-8><style>*{margin:0;padding:0;box-sizing:border-box}bod
 <div class=w><div class=tag>%s</div><h1>%s</h1><div class=sub>%s</div><div class=en>%s</div></div><div class=bt><div class=src>%s ・ 背景为示意图</div><div class=ft><span>XIN Property</span><span>WhatsApp 019-985 6139</span></div></div>"""
 items=[('city',100,'BUKIT JALIL ・ 昌明城市','批了发展令<br>不代表<br><span>一路绿灯</span>','国会公账会促 DBKL 停发发展令<br>市长：暂时不批新的发展申请','PAC urged DBKL to stop issuing development orders. The mayor says no further approvals for now.','资料来源：The Star，2026年12月5日'),
 ('shop',140,'商铺观察 ・ OUG','谁说老板<br><span>不买店了？</span>','RM930万起的五层店屋<br>发展商称认购率达50%','WCT reports 50% take-up for WCity VOUG Shoppes.','资料来源：EdgeProp'),
-('industrial',118,'土地 ・ 地主必看','KL河边黄金地<br><span>也会退回政府</span>','59块 River of Life 地段归还政府<br>首相：规定条件没达到','59 River of Life plots revert to the government after conditions were not met.','资料来源：EdgeProp')]
+('river',118,'土地 ・ 地主必看','KL河边黄金地<br><span>也会退回政府</span>','59块 River of Life 地段归还政府<br>首相：规定条件没达到','59 River of Life plots revert to the government after conditions were not met.','资料来源：EdgeProp')]
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350})
     for n,s,*t in items:
@@ -18,5 +18,5 @@ with sync_playwright() as p:
         g.evaluate('document.fonts.ready');g.screenshot(path=f'xin_{n}_light.jpg',type='jpeg',quality=92)
     b.close()
 s=Image.new('RGB',(1640,675),'white')
-for i,n in enumerate(['city','shop','industrial']): s.paste(Image.open(f'xin_{n}_light.jpg').resize((540,675)),(i*550,0))
+for i,n in enumerate(['city','shop','river']): s.paste(Image.open(f'xin_{n}_light.jpg').resize((540,675)),(i*550,0))
 s.save('sheet3.png')
