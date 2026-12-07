@@ -1,8 +1,9 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XIN Property 发帖审核</title>
 <style>body{margin:0;background:#f0f2f5;color:#050505;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:500px;margin:0 auto;padding:12px}.c{background:#fff;border-radius:8px;box-shadow:0 1px 2px #0003;margin-bottom:12px;padding:12px}.hd{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:50%;background:#10213f;color:#fff;display:grid;place-items:center;font-weight:700}small{color:#65676b}textarea,input{width:100%;box-sizing:border-box;font:inherit;border:1px solid #ccd0d5;border-radius:6px;padding:8px;background:#fff;color:#050505}#cap{border-color:transparent;resize:none;overflow:hidden;padding:8px 0}#cap:focus{border-color:#1877f2;padding:8px}#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px}#car img{width:100%;flex:0 0 100%;scroll-snap-align:start}.nav{display:flex;justify-content:space-between;align-items:center;padding-top:8px}button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:10px 16px;background:#e4e6eb;color:#050505;cursor:pointer}button.p{background:#1877f2;color:#fff;width:100%;margin-top:8px}button:disabled{opacity:.5}#st,#es{white-space:pre-wrap;margin-top:8px;font-weight:600}</style></head><body><main>
-<div class="c"><div class="hd"><div class="av">XIN</div><div><b>Xin Property 幸子地产</b><br><small>预览 ・ 点文案可直接改</small></div></div><textarea id="cap" aria-label="文案"></textarea><div id="car"></div><div class="nav"><button id="pv">上一张</button><small id="n"></small><button id="nx">下一张</button></div></div>
+<div class="c"><div class="hd"><div class="av">XIN</div><div><b>Xin Property 幸子地产</b><br><small>FB 预览 1:1 ・ 点文案可直接改</small></div></div><textarea id="cap" aria-label="文案"></textarea><div id="car"></div><div class="nav"><button id="pv">上一张</button><small id="n"></small><button id="nx">下一张</button></div></div>
 <div class="c"><b>Approve：排进 Buffer</b><br><small>发布时间（马来西亚时间）</small><input type="datetime-local" id="due"><button class="p" id="ok">Approve 并排期</button><div id="st"></div></div>
 <div class="c"><b>Edit：图片或标题要改什么？</b><textarea id="note" rows="4" placeholder="例如：封面标题改成…；第3张删掉"></textarea><button class="p" id="ed">保存修改要求</button><div id="es"></div></div>
+<div class="c"><b>IG 和小红书版 3:4</b><br><small>左右滑查看，要你自己上传</small><div id="tall" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-top:8px"></div></div>
 </main><script>
 const $=i=>document.getElementById(i);let D,i=0,armed=false,db=null;
 const grow=()=>{const c=$('cap');c.style.height='auto';c.style.height=c.scrollHeight+'px'};
@@ -16,6 +17,7 @@ $('cap').oninput=()=>{grow();disarm()};$('due').oninput=disarm;
 D=await(await fetch('data.json',{cache:'no-store'})).json();
 $('cap').value=D.caption;grow();
 D.urls.forEach((u,k)=>{const m=new Image();m.src=(k+1)+'.jpg';m.alt=D.alt+' 第'+(k+1)+'张';$('car').append(m)});$('n').textContent='1 / '+D.urls.length;
+D.urls.forEach((u,k)=>{const m=new Image();m.src='t'+(k+1)+'.jpg';m.alt=D.alt+' 3:4 第'+(k+1)+'张';m.style.cssText='width:80%;flex:0 0 80%;scroll-snap-align:start';m.onerror=()=>m.remove();$('tall').append(m)});
 let d=kl(Date.now()).slice(0,10)+'T20:00';if(d<=kl(Date.now()+6e5))d=kl(Date.now()+864e5).slice(0,10)+'T20:00';$('due').value=d;
 db=await(window.claude?claude.use('db'):null);
 if(db){const s=await db.doc('posts/'+D.id).get();const v=s&&(s.data?s.data():s);if(v&&v.note)$('note').value=v.note;if(v&&v.scheduled){$('st').textContent='已排期：'+v.scheduled;$('ok').disabled=true}}
