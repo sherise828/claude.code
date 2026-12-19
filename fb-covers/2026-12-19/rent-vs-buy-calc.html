@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+#xrb{--bg:#FFFFFF;--card:#FAF6EE;--ink:#0B1222;--mute:#4A5468;--line:#E4DCCB;--gold:#C9A96E;--gold2:#8A6A2E;--red:#D92D20;--panel:#EFEAE0;--edge:#B9AD94;--serif:Gelasio,"Noto Serif SC","Songti SC",serif;--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+ container-type:inline-size;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);max-width:1180px;margin:0 auto;padding:clamp(20px,4.5cqi,48px);border:1px solid var(--line);border-radius:6px;text-align:left}
+#xrb *{box-sizing:border-box;min-width:0;letter-spacing:normal;text-transform:none;box-shadow:none;text-shadow:none}
+#xrb h2,#xrb h3,#xrb p,#xrb ul,#xrb li,#xrb table,#xrb td{margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit}
+#xrb button,#xrb input{font-family:var(--sans);border-radius:2px;-webkit-appearance:none;appearance:none;margin:0}
+#xrb .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 24px}
+#xrb .eb{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--gold2);margin-bottom:12px}
+#xrb .ttl{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.2cqi,38px);line-height:1.25;color:var(--ink);max-width:20ch}
+#xrb .sub{color:var(--mute);margin-top:10px;max-width:56ch;font-size:16px}
+#xrb .xrb-lang{display:flex;border:1px solid var(--edge);border-radius:2px;flex:none;overflow:hidden}
+#xrb .xrb-lang button,#xrb .seg button{font-weight:600;font-size:14px;line-height:1.2;background:transparent;color:var(--ink);border:0;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:0}
+#xrb .xrb-lang button[aria-pressed=true],#xrb .seg button[aria-pressed=true]{background:var(--gold);color:#0B1222}
+#xrb .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4.5cqi,56px);margin-top:60px}
+#xrb .inputs{display:grid;gap:40px;align-content:start;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3cqi,24px)}
+#xrb .lbl{display:block;font-weight:600;font-size:14px;margin-bottom:8px;color:var(--ink)}
+#xrb .hint{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+#xrb .money{display:flex;align-items:center;border:1px solid var(--edge);border-radius:2px;background:#fff}
+#xrb .money span{padding:0 10px 0 12px;font-weight:700;color:var(--gold2)}
+#xrb .money input{flex:1;width:100%;font-weight:600;font-size:20px;border:0;background:transparent;color:var(--ink);padding:11px 12px 11px 0;height:auto;outline:none}
+#xrb .money:focus-within{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+#xrb .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--edge);border-radius:2px;overflow:hidden}
+#xrb .seg button{border-left:1px solid var(--edge);padding:10px 6px}
+#xrb .seg button:first-child{border-left:0}
+#xrb .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#xrb input[type=range]{-webkit-appearance:auto;appearance:auto;width:100%;accent-color:var(--gold);height:32px;padding:0;border:0;background:transparent}
+#xrb .rv{font-weight:700;float:right;color:var(--gold2)}
+#xrb .result{display:grid;gap:52px;align-content:start}
+#xrb .big{border-top:1px solid var(--gold);padding-top:16px}
+#xrb .big .k{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+#xrb .big .v{font-family:var(--serif);font-weight:600;font-size:clamp(40px,8cqi,64px);line-height:1.1;color:var(--ink);white-space:nowrap;margin-top:4px}
+#xrb .verdict{font-size:17px;font-weight:500;margin-top:10px}
+#xrb .verdict b{color:var(--gold2)}
+#xrb .bars{display:grid;gap:14px}
+#xrb .bar .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px;color:var(--ink)}
+#xrb .bar .t b{white-space:nowrap}
+#xrb .bar .f{height:26px;background:var(--panel);border-radius:2px;overflow:hidden}
+#xrb .bar .f i{display:block;height:100%;transition:width .35s}
+#xrb .rent i{background:var(--red)}#xrb .own i{background:var(--gold)}
+#xrb .part i{background:repeating-linear-gradient(135deg,var(--gold) 0 6px,var(--gold2) 6px 9px)}
+#xrb .h{font-family:var(--serif);font-weight:700;font-size:clamp(24px,4cqi,30px);line-height:1.3;color:var(--gold2);margin:6px 0 16px;padding:0 0 10px 14px;border-left:5px solid var(--gold);border-bottom:1px solid var(--line)}
+#xrb table{border-collapse:collapse;width:100%;font-size:15px;background:none;border:0}
+#xrb td{padding:10px 2px;border:0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;background:none}
+#xrb td:last-child{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#xrb tr.sum td{border-top:1px solid var(--gold);border-bottom:0;font-weight:700;color:var(--gold2)}
+#xrb .offer{background:var(--card);border:1px solid var(--gold);border-radius:6px;overflow:hidden}
+#xrb .offer-in{padding:20px 20px 16px}
+#xrb .hk{font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.4cqi,27px);line-height:1.35;color:var(--ink)}
+#xrb .hk b{color:var(--red);white-space:nowrap}
+#xrb .hs{list-style:none;margin:14px 0 0;display:grid;gap:8px;font-size:15px}
+#xrb .hs li{padding-left:26px;position:relative;list-style:none}
+#xrb .hs li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold2);font-weight:700}
+#xrb .h2x{font-weight:600;margin-top:14px;color:var(--gold2)}
+#xrb a.cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#1FAA53;color:#fff;font-weight:700;font-size:17px;letter-spacing:.02em;text-decoration:none;padding:16px;min-height:56px;text-align:center;border:0;border-radius:0}
+#xrb a.cta svg{width:20px;height:20px;flex:none;fill:currentColor}
+#xrb a.cta:hover,#xrb a.cta:focus{background:#178A43;color:#fff}
+#xrb .sig{text-align:center;font-size:13px;color:var(--mute);margin-top:-40px}
+#xrb .fine{list-style:disc;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:64px;padding:16px 0 0 18px;display:grid;gap:5px}
+#xrb .fine li{list-style:disc}
+@container (max-width:760px){#xrb .grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:420px){#xrb .row2{grid-template-columns:minmax(0,1fr)}#xrb .xrb-lang{width:100%}#xrb .xrb-lang button{flex:1}#xrb .bar .t{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#xrb .bar .f i{transition:none}}
+</style>
+<div id="xrb" data-lang="zh" data-type="factory" lang="zh-Hans">
+ <div class="top"><div><p class="eb">RENT VS BUY · 租 VS 买</p><h2 class="ttl" id="xrb-t-title">还在租？算一算买下来要供多少</h2><p class="sub" id="xrb-t-sub"></p></div>
+  <div class="xrb-lang" role="group" aria-label="Language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ms" aria-pressed="false">BM</button></div></div>
+ <div class="grid">
+  <div class="inputs">
+   <div><span class="lbl" id="xrb-t-type">你在租的是</span><div class="seg" id="xrb-ptype"><button type="button" data-v="factory" aria-pressed="true" id="xrb-t-tf">厂房</button><button type="button" data-v="shop" aria-pressed="false" id="xrb-t-ts">店铺</button><button type="button" data-v="home" aria-pressed="false" id="xrb-t-th">住宅</button></div></div>
+   <div><label class="lbl" for="xrb-rent" id="xrb-t-rent"></label><div class="money"><span>RM</span><input id="xrb-rent" type="text" inputmode="numeric" value="20,000" autocomplete="off"></div><div class="hint" id="xrb-t-rentHint"></div></div>
+   <div><label class="lbl" for="xrb-price" id="xrb-t-price"></label><div class="money"><span>RM</span><input id="xrb-price" type="text" inputmode="numeric" value="4,000,000" autocomplete="off"></div><div class="hint" id="xrb-t-priceHint"></div></div>
+   <div><label class="lbl" for="xrb-mg"><span id="xrb-t-margin"></span> <span class="rv" id="xrb-mgV"></span></label><input type="range" id="xrb-mg" min="0" max="100" step="5" value="90"><div class="hint" id="xrb-t-marginHint"></div></div>
+   <div class="row2"><div><label class="lbl" for="xrb-rate"><span id="xrb-t-rate"></span> <span class="rv" id="xrb-rateV"></span></label><input type="range" id="xrb-rate" min="3.5" max="5" step="0.05" value="4"></div>
+    <div><label class="lbl" for="xrb-yrs"><span id="xrb-t-yrs"></span> <span class="rv" id="xrb-yrsV"></span></label><input type="range" id="xrb-yrs" min="10" max="30" step="1" value="30"></div></div>
+  </div>
+  <div class="result" aria-live="polite">
+   <div class="big"><div class="k" id="xrb-t-monthly"></div><div class="v" id="xrb-outMonthly">RM 0</div><p class="verdict" id="xrb-verdict"></p></div>
+   <div class="bars"><div class="bar rent"><div class="t"><span id="xrb-t-bRent"></span><b id="xrb-bRentV"></b></div><div class="f"><i id="xrb-bRent"></i></div></div>
+    <div class="bar own"><div class="t"><span id="xrb-t-bOwn"></span><b id="xrb-bOwnV"></b></div><div class="f"><i id="xrb-bOwn"></i></div></div></div>
+   <div><h3 class="h" id="xrb-t-10y"></h3><div class="bars">
+    <div class="bar rent"><div class="t"><span id="xrb-t-r10"></span><b id="xrb-r10V"></b></div><div class="f"><i id="xrb-r10"></i></div></div>
+    <div class="bar part"><div class="t"><span id="xrb-t-p10"></span><b id="xrb-p10V"></b></div><div class="f"><i id="xrb-p10"></i></div></div></div>
+    <p class="hint" id="xrb-t-10yHint"></p></div>
+   <div><h3 class="h" id="xrb-t-cash"></h3><table><tbody id="xrb-tbl"></tbody></table></div>
+   <div class="offer"><div class="offer-in"><p class="hk" id="xrb-hk"></p><ul class="hs" id="xrb-t-hs"></ul><p class="h2x" id="xrb-hs2"></p></div>
+    <a class="cta" id="xrb-cta" href="https://wa.me/60199856139" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span id="xrb-t-cta"></span></a></div>
+   <p class="sig">Xin Wong · XIN Property · 019-985 6139</p>
+  </div>
+ </div>
+ <ul class="fine" id="xrb-fine"></ul>
+</div>
+<script>
+
+{
+const W={zh:{factory:['厂房','厂租','厂'],shop:['店铺','店租','店'],home:['房子','房租','房子']},en:{factory:['factory','factory rent','factory'],shop:['shop','shop rent','shop'],home:['home','house rent','home']},ms:{factory:['kilang','sewa kilang','kilang'],shop:['kedai','sewa kedai','kedai'],home:['rumah','sewa rumah','rumah']}};
+const T={
+zh:{title:'还在租？算一算买下来要供多少',sub:'输入你现在的租金和想买的价钱，马上看到月供跟租金差多少，10 年后谁拿走你的钱。',type:'你在租的是',tf:'厂房',ts:'店铺',th:'住宅',rent:'你现在每月{r}',rentHint:'示例数字，请改成你的。',price:'想买的{n}价钱',priceHint:'示例数字，可以按你的预算填。',margin:'贷款比例（Margin of Finance）',marginHint:'就是银行借你几巴仙。一般 70% 到 90%，看是自住、自用做生意还是投资，以银行审批为准。',rate:'利率',yrs:'年限',monthly:'每月月供',bRent:'现在的{r}，付给业主',bOwn:'月供，供自己的{s}',t10y:'10 年后的差别',r10:'10 年租金，全部没了',p10:'10 年里还掉的本金，变成你的资产',t10yHint:'只算已还清的本金，不算任何升值。',cash:'要准备多少现金',stk:'每月月供',yr:'年',
+ hk:c=>`要准备 RM ${f(c)} 现金？<b>不一定。</b>`,hs:['有些项目的配套，入手时要准备的现金可以少很多','合适的银行贷款方案，帮你争取最好的条件','好地点的{n}，按你的区和预算筛选','一整个团队，从找盘、谈价到贷款一路跟到底'],hs2:'用最低的门槛，买到最适合你的{n}。',cta:()=>`WhatsApp 我，帮你配方案`,
+ vLess:d=>`比你现在的租金<b>少 RM ${f(d)}</b>，而且{s}是你的。`,vMore:d=>`比你现在的租金多 RM ${f(d)}，但这笔钱在帮你还自己的{s}。`,vEq:'跟你现在的租金差不多，但{s}是你的。',
+ rows:{price:'{N}价钱',loan:'贷款额',down:'自备款',spa:'买卖合约律师费（约）',mot:'产业转让印花税（约）',total:'大约要准备的现金'},
+ fine:['这是粗算，只供参考，不构成报价或贷款批准。贷款比例、利率和年限以银行审批为准。','律师费按 2023 律师费令（首 RM50 万 1.25%，以上 1%）估算；印花税按 1%、2%、3%、4% 级距估算，首购住宅的印花税豁免没有计算在内。未包括贷款律师费、贷款印花税、估价费和 SST。','新项目建造期间按工程进度放款，只付已放款部分的利息，所以前几年每月付的会比这里少。','配套只限部分项目，以发展商最新配套和银行审批为准。'],
+ msg:(r,p)=>`你好 Xin，我用了租 vs 买计算器。我现在每月{r} RM ${f(r)}，想了解 RM ${f(p)} 左右的{n}，有没有入手现金比较少的配套。`},
+en:{title:'Still renting? See what owning costs per month',sub:'Key in your current rent and the price you have in mind. See the instalment against your rent, and who keeps your money after 10 years.',type:'You are renting a',tf:'Factory',ts:'Shop',th:'Home',rent:'Your monthly {r} now',rentHint:'Example figure. Change it to yours.',price:'Price of the {n} you want',priceHint:'Example figure. Use your own budget.',margin:'Margin of finance',marginHint:'Banks usually lend 70% to 90%, depending on own stay, own business or investment. Subject to approval.',rate:'Interest rate',yrs:'Tenure',monthly:'Monthly instalment',bRent:'Your {r} now, paid to the landlord',bOwn:'Instalment, paying off your own {s}',t10y:'The difference after 10 years',r10:'10 years of rent, gone',p10:'Principal paid off in 10 years, now your asset',t10yHint:'Principal only. No appreciation assumed.',cash:'Cash you need',stk:'Monthly instalment',yr:'yrs',
+ hk:c=>`Need RM ${f(c)} in cash? <b>Not always.</b>`,hs:['Packages on some projects that need far less cash upfront','The right bank loan solution, with the best terms we can get you','Well located {n}s, filtered by your area and budget','A full team with you from search and negotiation to the loan'],hs2:'Own the {n} that fits you best, at the lowest entry cost.',cta:()=>`WhatsApp me for a tailored plan`,
+ vLess:d=>`That is <b>RM ${f(d)} less</b> than your rent, and the {s} is yours.`,vMore:d=>`That is RM ${f(d)} more than your rent, but every month pays off your own {s}.`,vEq:'About the same as your rent, but the {s} is yours.',
+ rows:{price:'{N} price',loan:'Loan amount',down:'Down payment',spa:'SPA legal fee (approx.)',mot:'MOT stamp duty (approx.)',total:'Approx. cash needed'},
+ fine:['Rough estimate for reference only. Not an offer or a loan approval. Margin, rate and tenure are subject to bank approval.','Legal fee estimated under the 2023 scale (1.25% on the first RM500k, 1% above); stamp duty at 1%, 2%, 3% and 4% tiers, without first home exemptions. Excludes loan legal fees, loan stamp duty, valuation and SST.','For new projects, the loan is released by construction progress and you pay interest only on what is released, so early payments are lower.','Packages apply to selected projects only, subject to the developer\'s latest package and bank approval.'],
+ msg:(r,p)=>`Hi Xin, I used the rent vs buy calculator. I pay RM ${f(r)} {r} a month. Do you have packages with less cash upfront for a {n} around RM ${f(p)}?`},
+ms:{title:'Masih menyewa? Kira ansuran kalau beli sendiri',sub:'Masukkan sewa semasa dan harga yang anda mahu. Lihat ansuran berbanding sewa, dan siapa simpan wang anda selepas 10 tahun.',type:'Anda menyewa',tf:'Kilang',ts:'Kedai',th:'Rumah',rent:'{R} bulanan anda sekarang',rentHint:'Angka contoh. Tukar kepada angka anda.',price:'Harga {n} yang anda mahu',priceHint:'Angka contoh. Guna bajet anda sendiri.',margin:'Margin pembiayaan',marginHint:'Bank biasanya beri 70% hingga 90%, bergantung pada kediaman sendiri, perniagaan sendiri atau pelaburan. Tertakluk kelulusan.',rate:'Kadar faedah',yrs:'Tempoh',monthly:'Ansuran bulanan',bRent:'{R} anda sekarang, dibayar kepada tuan rumah',bOwn:'Ansuran, membayar {s} sendiri',t10y:'Perbezaan selepas 10 tahun',r10:'Sewa 10 tahun, hilang begitu saja',p10:'Prinsipal dibayar dalam 10 tahun, kini aset anda',t10yHint:'Prinsipal sahaja. Tiada kenaikan nilai diandaikan.',cash:'Tunai yang diperlukan',stk:'Ansuran bulanan',yr:'thn',
+ hk:c=>`Perlu RM ${f(c)} tunai? <b>Tidak semestinya.</b>`,hs:['Pakej sebahagian projek yang memerlukan tunai jauh lebih sedikit semasa membeli','Penyelesaian pinjaman bank yang sesuai, dengan terma terbaik untuk anda','{N} di lokasi yang baik, ditapis ikut kawasan dan bajet anda','Satu pasukan penuh, dari cari, runding harga hingga pinjaman'],hs2:'Miliki {n} yang paling sesuai, dengan kos masuk paling rendah.',cta:()=>`WhatsApp saya untuk pelan khas`,
+ vLess:d=>`Itu <b>RM ${f(d)} kurang</b> daripada sewa anda, dan {s} itu milik anda.`,vMore:d=>`Itu RM ${f(d)} lebih daripada sewa anda, tetapi setiap bulan anda membayar {s} sendiri.`,vEq:'Hampir sama dengan sewa anda, tetapi {s} itu milik anda.',
+ rows:{price:'Harga {n}',loan:'Jumlah pinjaman',down:'Wang muka',spa:'Yuran guaman SPA (anggaran)',mot:'Duti setem MOT (anggaran)',total:'Anggaran tunai diperlukan'},
+ fine:['Anggaran kasar untuk rujukan sahaja. Bukan tawaran atau kelulusan pinjaman. Margin, kadar dan tempoh tertakluk kelulusan bank.','Yuran guaman dianggar mengikut skala 2023 (1.25% untuk RM500k pertama, 1% seterusnya); duti setem pada kadar 1%, 2%, 3% dan 4%, tanpa pengecualian rumah pertama. Tidak termasuk yuran guaman pinjaman, duti setem pinjaman, penilaian dan SST.','Untuk projek baharu, pinjaman dikeluarkan mengikut kemajuan pembinaan dan anda hanya membayar faedah atas jumlah yang dikeluarkan.','Pakej untuk projek terpilih sahaja, tertakluk pakej terkini pemaju dan kelulusan bank.'],
+ msg:(r,p)=>`Hai Xin, saya guna kalkulator sewa vs beli. {R} saya RM ${f(r)} sebulan. Ada pakej dengan tunai permulaan lebih rendah untuk {n} sekitar RM ${f(p)}?`}
+};
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function w(str){const [n,r,s]=W[S.lang][S.type];return String(str).replace(/\{n\}/g,n).replace(/\{N\}/g,cap(n)).replace(/\{r\}/g,r).replace(/\{R\}/g,cap(r)).replace(/\{s\}/g,s)}
+const $=id=>document.getElementById('xrb-'+id);
+function f(n){return Math.round(n).toLocaleString('en-MY')}
+function num(s){const v=parseFloat(String(s).replace(/[^0-9.]/g,''));return isFinite(v)?v:0}
+let S={lang:'zh',margin:90,type:'factory'};
+const ROOT=document.getElementById('xrb');[ROOT.dataset.lang,ROOT.dataset.type].forEach(h=>{if(T[h])S.lang=h;if(W.zh[h])S.type=h});
+function pmt(P,r,y){const i=r/1200,n=y*12;return i?P*i/(1-Math.pow(1+i,-n)):P/n}
+function bal(P,r,y,k){const i=r/1200,m=pmt(P,r,y);return P*Math.pow(1+i,k)-m*(Math.pow(1+i,k)-1)/i}
+function mot(p){const t=[[100000,.01],[400000,.02],[500000,.03],[Infinity,.04]];let left=p,d=0;for(const [w,r] of t){const x=Math.min(left,w);d+=x*r;left-=x;if(left<=0)break}return d}
+function spaFee(p){return Math.min(p,500000)*.0125+Math.max(0,p-500000)*.01}
+function texts(){const L=T[S.lang];ROOT.lang=S.lang==='zh'?'zh-Hans':S.lang;
+ ['title','sub','type','tf','ts','th','rent','rentHint','price','priceHint','margin','marginHint','rate','yrs','monthly','bRent','bOwn','r10','p10','cash'].forEach(k=>{const el=$('t-'+k);if(el)el.textContent=w(L[k])});
+ ROOT.querySelectorAll('#xrb-ptype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.type));
+ $('t-10y').textContent=L.t10y;$('t-10yHint').textContent=L.t10yHint;
+ $('fine').innerHTML=L.fine.map(x=>`<li>${x}</li>`).join('');
+ ROOT.querySelectorAll('.xrb-lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang))}
+function calc(){const L=T[S.lang];const rent=num($('rent').value),price=num($('price').value);
+ const rate=parseFloat($('rate').value),yrs=parseInt($('yrs').value,10);
+ $('rateV').textContent=rate.toFixed(2)+'%';$('yrsV').textContent=yrs+' '+L.yr;
+ S.margin=parseInt($('mg').value,10);$('mgV').textContent=S.margin+'%';const loan=price*S.margin/100,down=price-loan,inst=pmt(loan,rate,yrs);
+ $('outMonthly').textContent='RM '+f(inst);
+ const d=rent-inst;$('verdict').innerHTML=!rent||!price?'':w(Math.abs(d)<rent*.03?L.vEq:(d>0?L.vLess(d):L.vMore(-d)));
+ const mx=Math.max(rent,inst,1);$('bRent').style.width=(rent/mx*100)+'%';$('bOwn').style.width=(inst/mx*100)+'%';
+ $('bRentV').textContent='RM '+f(rent);$('bOwnV').textContent='RM '+f(inst);
+ const r10=rent*120,p10=loan?loan-Math.max(0,bal(loan,rate,yrs,Math.min(120,yrs*12))):0,m2=Math.max(r10,p10,1);
+ $('r10').style.width=(r10/m2*100)+'%';$('p10').style.width=(p10/m2*100)+'%';$('r10V').textContent='RM '+f(r10);$('p10V').textContent='RM '+f(p10);
+ const R=L.rows,sf=spaFee(price),md=mot(price);
+ const rows=[[w(R.price),price],[R.loan+' ('+S.margin+'%)',loan],[R.down,down],[R.spa,sf],[R.mot,md],[R.total,down+sf+md,'sum']];
+ $('tbl').innerHTML=rows.map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td>RM ${f(r[1])}</td></tr>`).join('');
+ $('t-cta').textContent=w(L.cta());$('hk').innerHTML=L.hk(down+sf+md);$('t-hs').innerHTML=L.hs.map(x=>'<li>'+w(x)+'</li>').join('');$('hs2').textContent=w(L.hs2);$('cta').href='https://wa.me/60199856139?text='+encodeURIComponent(w(L.msg(rent,price)))}
+const DEF={factory:[20000,4000000],shop:[8000,2000000],home:[3000,700000]};
+$('ptype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=DEF[S.type];S.type=b.dataset.v;const n=DEF[S.type];if(num($('rent').value)===o[0])$('rent').value=f(n[0]);if(num($('price').value)===o[1])$('price').value=f(n[1]);texts();calc()});
+$('mg').addEventListener('input',calc);
+ROOT.querySelector('.xrb-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;texts();calc()});
+['rent','price'].forEach(id=>{const el=$(id);el.addEventListener('input',calc);el.addEventListener('blur',()=>{const v=num(el.value);el.value=v?f(v):''})});
+['rate','yrs'].forEach(id=>$(id).addEventListener('input',calc));
+if(S.type!=='factory'){const n=DEF[S.type];$('rent').value=f(n[0]);$('price').value=f(n[1])}
+texts();calc();
+}
+</script>
